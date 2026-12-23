@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101d35">
+    <title>Entrar | StockManager</title>
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+    <main class="login-container">
+        <section class="login-brand">
+            <div class="brand-content">
+                <div class="brand-logo">SM</div>
+                <h1>StockManager</h1>
+                <p>Gestão inteligente para sua operação.</p>
+            </div>
+            <div class="brand-footer">
+                Controle, organização e eficiência em um só lugar.
+            </div>
+        </section>
+
+        <section class="login-panel">
+            <div class="login-card">
+                <div class="mobile-brand">
+                    <div class="brand-logo">SM</div>
+                    <span>StockManager</span>
+                </div>
+
+                <span class="eyebrow">ACESSO AO SISTEMA</span>
+                <h2>Bem-vindo de volta</h2>
+                <p class="login-description">
+                    Entre com suas credenciais para acessar o painel.
+                </p>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="seuemail@empresa.com"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Senha</label>
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Digite sua senha"
+                                autocomplete="current-password"
+                                required
+                            >
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="toggle-password"
+                                aria-label="Mostrar senha"
+                            >
+                                Mostrar
+                            </button>
+                        </div>
+                    </div>
+
+                    <p id="loginMessage" class="login-message" role="alert"></p>
+
+                    <button type="submit" id="loginButton" class="login-button">
+                        Entrar no sistema
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </form>
+
+                <div class="login-security">
+                    <span aria-hidden="true">●</span>
+                    Acesso restrito a usuários autorizados
+                </div>
+            </div>
+
+            <footer class="panel-footer">
+                StockManager · Sistema de gestão de estoque
+            </footer>
+        </section>
+    </main>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

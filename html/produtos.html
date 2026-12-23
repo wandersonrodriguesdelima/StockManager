@@ -1,0 +1,486 @@
+﻿
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gerenciamento de produtos do StockManager">
+    <title>Produtos | StockManager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/produtos.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-cubes"></i>
+            </div>
+            <div>
+                <h2>Stock<span>Manager</span></h2>
+                <small>INVENTORY SYSTEM</small>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MENU PRINCIPAL</div>
+
+        <nav class="menu">
+            <a href="index.html" class="menu-item">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="produtos.html" class="menu-item active">
+                <i class="fa-solid fa-box"></i>
+                <span>Produtos</span>
+            </a>
+
+            <a href="movimentacoes.html" class="menu-item">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                <span>Movimentações</span>
+            </a>
+
+            <a href="compras.html" class="menu-item">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Compras</span>
+            </a>
+
+            <a href="vendas.html" class="menu-item">
+                <i class="fa-solid fa-receipt"></i>
+                <span>Vendas</span>
+            </a>
+
+            <a href="fornecedores.html" class="menu-item">
+                <i class="fa-solid fa-truck-field"></i>
+                <span>Fornecedores</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-label">GESTÃO</div>
+
+        <nav class="menu">
+            <a href="relatorios.html" class="menu-item">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Relatórios</span>
+            </a>
+
+            <a href="configuracoes.html" class="menu-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>Configurações</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="support-card">
+                <div class="support-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <strong>Precisa de ajuda?</strong>
+                <p>Acesse o suporte do sistema.</p>
+                <a href="#">Central de suporte <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="user-profile">
+                <div class="avatar">AD</div>
+                <div class="user-info">
+                    <strong>Administrador</strong>
+                    <small>Administrador</small>
+                </div>
+                <button class="logout-btn" title="Sair">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="breadcrumb">
+                    <span>Gestão de estoque</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                    <strong>Produtos</strong>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <button class="icon-button notification-btn" aria-label="Notificações">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="topbar-user">
+                    <div class="avatar">AD</div>
+                    <div>
+                        <strong>Administrador</strong>
+                        <small>Gerenciamento</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow">CONTROLE DE ESTOQUE</div>
+                    <h1>Produtos</h1>
+                    <p>Gerencie, organize e acompanhe todos os produtos da sua loja.</p>
+                </div>
+
+                <button class="primary-button" id="addProductBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    Novo produto
+                </button>
+            </div>
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon icon-blue">
+                            <i class="fa-solid fa-boxes-stacked"></i>
+                        </div>
+                        <span class="stat-tag">CATÁLOGO</span>
+                    </div>
+                    <h2 id="totalProducts">1.284</h2>
+                    <p>Total de produtos cadastrados</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon icon-green">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <span class="stat-tag positive">DISPONÍVEIS</span>
+                    </div>
+                    <h2 id="availableProducts">1.146</h2>
+                    <p>Produtos com estoque disponível</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon icon-orange">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <span class="stat-tag warning">ATENÇÃO</span>
+                    </div>
+                    <h2 id="lowStockProducts">98</h2>
+                    <p>Produtos com estoque baixo</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon icon-red">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </div>
+                        <span class="stat-tag danger">CRÍTICO</span>
+                    </div>
+                    <h2 id="outOfStockProducts">40</h2>
+                    <p>Produtos sem estoque</p>
+                </article>
+
+            </section>
+
+            <!-- PRODUCTS SECTION -->
+            <section class="products-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Lista de produtos</h2>
+                        <p>Consulte e gerencie os itens cadastrados no sistema.</p>
+                    </div>
+
+                    <button class="secondary-button" id="exportBtn">
+                        <i class="fa-solid fa-download"></i>
+                        Exportar
+                    </button>
+                </div>
+
+                <!-- FILTERS -->
+                <div class="filters">
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput"
+                               placeholder="Buscar por produto, código ou marca...">
+                    </div>
+
+                    <select id="categoryFilter" aria-label="Filtrar por categoria">
+                        <option value="">Todas as categorias</option>
+                        <option value="Processadores">Processadores</option>
+                        <option value="Placas de vídeo">Placas de vídeo</option>
+                        <option value="Memórias RAM">Memórias RAM</option>
+                        <option value="Armazenamento">Armazenamento</option>
+                        <option value="Periféricos">Periféricos</option>
+                    </select>
+
+                    <select id="statusFilter" aria-label="Filtrar por estoque">
+                        <option value="">Todos os status</option>
+                        <option value="Disponível">Disponível</option>
+                        <option value="Estoque baixo">Estoque baixo</option>
+                        <option value="Sem estoque">Sem estoque</option>
+                    </select>
+
+                </div>
+
+                <!-- TABLE -->
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PRODUTO</th>
+                                <th>CÓDIGO</th>
+                                <th>CATEGORIA</th>
+                                <th>PREÇO</th>
+                                <th>ESTOQUE</th>
+                                <th>STATUS</th>
+                                <th>AÇÕES</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="productTable">
+
+                            <tr data-category="Processadores" data-status="Disponível">
+                                <td>
+                                    <div class="product-info">
+                                        <div class="product-image blue-product">
+                                            <i class="fa-solid fa-microchip"></i>
+                                        </div>
+                                        <div>
+                                            <strong>Intel Core i5 12400F</strong>
+                                            <small>Intel • Processador</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="product-code">PRD-001</span></td>
+                                <td>Processadores</td>
+                                <td class="price">R$ 899,90</td>
+                                <td><strong>24 un.</strong></td>
+                                <td><span class="status available">Disponível</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="action-btn edit-btn" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                                        <button class="action-btn delete-btn" title="Excluir"><i class="fa-regular fa-trash-can"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr data-category="Placas de vídeo" data-status="Disponível">
+                                <td>
+                                    <div class="product-info">
+                                        <div class="product-image purple-product">
+                                            <i class="fa-solid fa-display"></i>
+                                        </div>
+                                        <div>
+                                            <strong>RTX 4060 8GB</strong>
+                                            <small>NVIDIA • Placa de vídeo</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="product-code">PRD-002</span></td>
+                                <td>Placas de vídeo</td>
+                                <td class="price">R$ 2.199,90</td>
+                                <td><strong>12 un.</strong></td>
+                                <td><span class="status available">Disponível</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="action-btn edit-btn" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                                        <button class="action-btn delete-btn" title="Excluir"><i class="fa-regular fa-trash-can"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr data-category="Memórias RAM" data-status="Estoque baixo">
+                                <td>
+                                    <div class="product-info">
+                                        <div class="product-image orange-product">
+                                            <i class="fa-solid fa-memory"></i>
+                                        </div>
+                                        <div>
+                                            <strong>Kingston Fury 16GB DDR4</strong>
+                                            <small>Kingston • Memória RAM</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="product-code">PRD-003</span></td>
+                                <td>Memórias RAM</td>
+                                <td class="price">R$ 289,90</td>
+                                <td><strong>3 un.</strong></td>
+                                <td><span class="status low">Estoque baixo</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="action-btn edit-btn" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                                        <button class="action-btn delete-btn" title="Excluir"><i class="fa-regular fa-trash-can"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr data-category="Armazenamento" data-status="Disponível">
+                                <td>
+                                    <div class="product-info">
+                                        <div class="product-image green-product">
+                                            <i class="fa-solid fa-hard-drive"></i>
+                                        </div>
+                                        <div>
+                                            <strong>SSD Kingston NV2 1TB</strong>
+                                            <small>Kingston • SSD NVMe</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="product-code">PRD-004</span></td>
+                                <td>Armazenamento</td>
+                                <td class="price">R$ 449,90</td>
+                                <td><strong>18 un.</strong></td>
+                                <td><span class="status available">Disponível</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="action-btn edit-btn" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                                        <button class="action-btn delete-btn" title="Excluir"><i class="fa-regular fa-trash-can"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr data-category="Periféricos" data-status="Sem estoque">
+                                <td>
+                                    <div class="product-info">
+                                        <div class="product-image red-product">
+                                            <i class="fa-solid fa-keyboard"></i>
+                                        </div>
+                                        <div>
+                                            <strong>Logitech G Pro X</strong>
+                                            <small>Logitech • Teclado mecânico</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="product-code">PRD-005</span></td>
+                                <td>Periféricos</td>
+                                <td class="price">R$ 749,90</td>
+                                <td><strong>0 un.</strong></td>
+                                <td><span class="status empty">Sem estoque</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="action-btn edit-btn" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                                        <button class="action-btn delete-btn" title="Excluir"><i class="fa-regular fa-trash-can"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                    <div class="empty-state" id="emptyState" hidden>
+                        <i class="fa-solid fa-box-open"></i>
+                        <strong>Nenhum produto encontrado</strong>
+                        <p>Tente alterar os filtros ou o termo da pesquisa.</p>
+                    </div>
+                </div>
+
+                <!-- PAGINATION -->
+                <div class="pagination">
+                    <span id="paginationInfo">Mostrando 5 de 1.284 produtos</span>
+
+                    <div class="pagination-buttons">
+                        <button disabled aria-label="Página anterior">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button class="page-number active">1</button>
+                        <button class="page-number">2</button>
+                        <button class="page-number">3</button>
+                        <span>...</span>
+                        <button class="page-number">12</button>
+                        <button aria-label="Próxima página">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                <span>© 2026 StockManager. Todos os direitos reservados.</span>
+                <span>Versão 1.0.0 <i class="fa-solid fa-circle-check"></i></span>
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<!-- MODAL NOVO PRODUTO -->
+<div class="modal-overlay" id="productModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <h2>Novo produto</h2>
+                <p>Preencha as informações para cadastrar um item.</p>
+            </div>
+            <button class="close-modal" id="closeModal" aria-label="Fechar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="productForm">
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label for="productName">Nome do produto</label>
+                    <input type="text" id="productName" required placeholder="Ex: Intel Core i7">
+                </div>
+
+                <div class="form-group">
+                    <label for="productCode">Código SKU</label>
+                    <input type="text" id="productCode" required placeholder="Ex: PRD-006">
+                </div>
+
+                <div class="form-group">
+                    <label for="productCategory">Categoria</label>
+                    <select id="productCategory" required>
+                        <option value="">Selecione</option>
+                        <option>Processadores</option>
+                        <option>Placas de vídeo</option>
+                        <option>Memórias RAM</option>
+                        <option>Armazenamento</option>
+                        <option>Periféricos</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="productPrice">Preço (R$)</label>
+                    <input type="number" id="productPrice" min="0" step="0.01" required placeholder="0,00">
+                </div>
+
+                <div class="form-group">
+                    <label for="productQuantity">Quantidade</label>
+                    <input type="number" id="productQuantity" min="0" required placeholder="0">
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" id="cancelModal">Cancelar</button>
+                <button type="submit" class="primary-button">
+                    <i class="fa-solid fa-check"></i> Cadastrar produto
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/produtos.js"></script>
+
+</body>
+</html>
+

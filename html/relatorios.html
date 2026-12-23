@@ -1,0 +1,587 @@
+﻿
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios | StockManager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/relatorios.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>Stock<span>Manager</span></h2>
+                <small>INVENTORY SYSTEM</small>
+            </div>
+        </div>
+
+        <div class="menu-label">MENU PRINCIPAL</div>
+
+        <nav class="navigation">
+            <a href="index.html"><span>▦</span> Dashboard</a>
+            <a href="produtos.html"><span>▣</span> Produtos</a>
+            <a href="movimentacoes.html"><span>⇄</span> Movimentações</a>
+            <a href="compras.html"><span>🛒</span> Compras</a>
+            <a href="vendas.html"><span>↗</span> Vendas</a>
+            <a href="fornecedores.html"><span>♙</span> Fornecedores</a>
+            <a href="relatorios.html" class="active"><span>▤</span> Relatórios</a>
+        </nav>
+
+        <div class="menu-label settings-label">SISTEMA</div>
+        <nav class="navigation">
+            <a href="configuracoes.html"><span>⚙</span> Configurações</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                Sistema operacional
+            </div>
+            <div class="user-profile">
+                <div class="avatar">AD</div>
+                <div>
+                    <strong>Administrador</strong>
+                    <small>Gestor da loja</small>
+                </div>
+                <span class="profile-more">•••</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">StockManager / <span>Relatórios</span></div>
+                <h1>Relatórios</h1>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="date-display">◷ <span id="currentDate"></span></div>
+                <button class="export-button" onclick="exportReport()">↓ Exportar relatório</button>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <h2>Visão analítica</h2>
+                <p>Acompanhe os resultados e indicadores de desempenho da sua loja.</p>
+            </div>
+
+            <div class="period-filter">
+                <label for="periodFilter">Período de análise</label>
+                <select id="periodFilter" onchange="updatePeriod()">
+                    <option value="7">Últimos 7 dias</option>
+                    <option value="30" selected>Últimos 30 dias</option>
+                    <option value="90">Últimos 90 dias</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- INDICADORES -->
+
+        <section class="metrics-grid">
+
+            <div class="metric-card">
+                <div class="metric-top">
+                    <span>Faturamento</span>
+                    <div class="metric-icon blue">R$</div>
+                </div>
+                <h2 id="revenue">Carregando...</h2><div class="metric-footer"><span>Dados reais</span><span>Período selecionado</span></div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-top">
+                    <span>Vendas realizadas</span>
+                    <div class="metric-icon purple">↗</div>
+                </div>
+                <h2 id="sales">Carregando...</h2><div class="metric-footer"><span>Dados reais</span><span>Período selecionado</span></div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-top">
+                    <span>Compras realizadas</span>
+                    <div class="metric-icon orange">↓</div>
+                </div>
+                <h2 id="purchases">Carregando...</h2><div class="metric-footer"><span>Dados reais</span><span>Período selecionado</span></div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-top">
+                    <span>Saldo após compras</span>
+                    <div class="metric-icon green">◆</div>
+                </div>
+                <h2 id="profit">Carregando...</h2><div class="metric-footer"><span>Faturamento menos compras (não representa lucro líquido)</span><span>Período selecionado</span></div>
+            </div>
+
+        </section>
+
+        <!-- GRAFICO E RESUMO -->
+
+        <section class="charts-grid">
+
+            <div class="panel sales-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Desempenho de vendas</h3>
+                        <p>Faturamento ao longo do período selecionado</p>
+                    </div>
+                    <span class="chart-badge">Faturamento</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="salesChart"></canvas>
+                </div>
+            </div>
+
+            <div class="panel distribution-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Distribuição do estoque</h3>
+                        <p>Produtos por situação</p>
+                    </div>
+                </div>
+
+                <div class="donut-container">
+                    <canvas id="stockChart"></canvas>
+                    <div class="donut-center">
+                        <strong id="stockTotal">0</strong>
+                        <small>Produtos</small>
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <div><span class="legend-dot available"></span> Disponíveis <strong id="stockAvailable">0%</strong></div>
+                    <div><span class="legend-dot low"></span> Estoque baixo <strong id="stockLow">0%</strong></div>
+                    <div><span class="legend-dot out"></span> Sem estoque <strong id="stockOut">0%</strong></div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- PRODUTOS E ALERTAS -->
+
+        <section class="bottom-grid">
+
+            <div class="panel products-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Produtos mais vendidos</h3>
+                        <p>Produtos com maior volume de vendas</p>
+                    </div>
+                    <span class="subtle-label">TOP 5</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PRODUTO</th>
+                                <th>VENDAS</th>
+                                <th>FATURAMENTO</th>
+                            </tr>
+                        </thead>
+                        <tbody id="topProductsBody"><tr><td colspan="3">Carregando produtos...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel alerts-panel">
+    <div class="panel-header">
+        <div>
+            <h3>Alertas de estoque</h3>
+            <p>Produtos que precisam de atenção</p>
+        </div>
+        <span class="alert-count" id="alertCount">0 alertas</span>
+    </div>
+    <div id="alertsList">
+        <div class="alert-item">
+            <div class="alert-icon warning">!</div>
+            <div class="alert-info">
+                <strong>Carregando...</strong>
+                <small>Consultando estoque</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+        </section>
+
+        <footer class="footer">
+            <span>StockManager © 2026</span>
+            <span>Painel de inteligência e relatórios</span>
+        </footer>
+
+    </main>
+</div>
+
+<script>
+    const API_URL = "/api/reports";
+
+    const money = value =>
+        Number(value || 0).toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+
+    const number = value =>
+        Number(value || 0).toLocaleString("pt-BR");
+
+    let currentReport = null;
+    let salesChart = null;
+    let stockChart = null;
+
+    const today = new Date();
+
+    document.getElementById("currentDate").textContent =
+        today.toLocaleDateString("pt-BR", {
+            day: "2-digit",
+            month: "long",
+            year: "numeric"
+        });
+
+    function renderMetrics(data) {
+        const metrics = data.metrics;
+
+        document.getElementById("revenue").textContent =
+            money(metrics.revenue);
+
+        document.getElementById("sales").textContent =
+            number(metrics.sales);
+
+        document.getElementById("purchases").textContent =
+            money(metrics.purchases);
+
+        document.getElementById("profit").textContent =
+            money(metrics.estimated_profit);
+    }
+
+    function renderSalesChart(data) {
+        const canvas = document.getElementById("salesChart");
+        const container = canvas.parentElement;
+
+        const labels = data.chart.map(item => {
+            const date = new Date(item.day + "T00:00:00");
+            return date.toLocaleDateString("pt-BR", {
+                day: "2-digit",
+                month: "2-digit"
+            });
+        });
+
+        const values = data.chart.map(item => Number(item.revenue || 0));
+
+        let emptyState = document.getElementById("salesChartEmpty");
+
+        if (values.length === 0) {
+            if (salesChart) {
+                salesChart.destroy();
+                salesChart = null;
+            }
+
+            canvas.style.display = "none";
+
+            if (!emptyState) {
+                emptyState = document.createElement("div");
+                emptyState.id = "salesChartEmpty";
+                emptyState.style.cssText = `
+                    height: 235px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    text-align: center;
+                    color: #7b8798;
+                    font-size: 14px;
+                    font-weight: 500;
+                `;
+                emptyState.textContent = "Sem vendas concluídas neste período";
+                container.appendChild(emptyState);
+            }
+
+            return;
+        }
+
+        if (emptyState) {
+            emptyState.remove();
+        }
+
+        canvas.style.display = "block";
+
+        if (salesChart) {
+            salesChart.data.labels = labels;
+            salesChart.data.datasets[0].data = values;
+            salesChart.update();
+            return;
+        }
+
+        salesChart = new Chart(canvas, {
+            type: "line",
+            data: {
+                labels,
+                datasets: [{
+                    label: "Faturamento",
+                    data: values,
+                    borderColor: "#3985f6",
+                    backgroundColor: "rgba(57, 133, 246, 0.12)",
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 4,
+                    pointBackgroundColor: "#ffffff",
+                    pointBorderColor: "#3985f6",
+                    pointBorderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: context => " " + money(context.raw)
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: "#edf1f7" },
+                        ticks: {
+                            callback: value => money(value)
+                        }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    }
+    function renderStock(data) {
+        const stock = data.stock;
+        const total = Number(stock.total || 0);
+
+        const available = Number(stock.available || 0);
+        const low = Number(stock.low_stock || 0);
+        const out = Number(stock.out_of_stock || 0);
+
+        const percentage = value =>
+            total > 0 ? Math.round(value / total * 100) : 0;
+
+        document.getElementById("stockTotal").textContent = number(total);
+        document.getElementById("stockAvailable").textContent = percentage(available) + "%";
+        document.getElementById("stockLow").textContent = percentage(low) + "%";
+        document.getElementById("stockOut").textContent = percentage(out) + "%";
+
+        const values = [available, low, out];
+
+        if (stockChart) {
+            stockChart.data.datasets[0].data = values;
+            stockChart.update();
+            return;
+        }
+
+        stockChart = new Chart(
+            document.getElementById("stockChart"),
+            {
+                type: "doughnut",
+                data: {
+                    labels: ["Disponíveis", "Estoque baixo", "Sem estoque"],
+                    datasets: [{
+                        data: values,
+                        backgroundColor: ["#3985f6", "#f5a623", "#ed6670"],
+                        borderWidth: 0,
+                        hoverOffset: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: "76%",
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            }
+        );
+    }
+
+    function renderTopProducts(products) {
+        const tbody = document.getElementById("topProductsBody");
+
+        if (!products || products.length === 0) {
+            tbody.innerHTML =
+                '<tr><td colspan="3">Nenhuma venda concluída neste período.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = products.map(product => `
+            <tr>
+                <td>
+                    <div class="product-name">
+                        ${escapeHTML(product.name)}
+                    </div>
+                </td>
+                <td>${number(product.units_sold)} un.</td>
+                <td class="amount">${money(product.revenue)}</td>
+            </tr>
+        `).join("");
+    }
+
+    function renderAlerts(products) {
+        const container = document.getElementById("alertsList");
+        const count = products ? products.length : 0;
+
+        document.getElementById("alertCount").textContent =
+            count + (count === 1 ? " alerta" : " alertas");
+
+        if (!count) {
+            container.innerHTML = `
+                <div class="alert-item">
+                    <div class="alert-icon warning">✓</div>
+                    <div class="alert-info">
+                        <strong>Estoque em situação normal</strong>
+                        <small>Nenhum produto abaixo do estoque mínimo.</small>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = products.map(product => {
+            const out = Number(product.quantity) <= 0;
+
+            return `
+                <div class="alert-item">
+                    <div class="alert-icon ${out ? "critical" : "warning"}">!</div>
+                    <div class="alert-info">
+                        <strong>${escapeHTML(product.name)}</strong>
+                        <small>Estoque atual: ${number(product.quantity)} | Mínimo: ${number(product.minimum_stock)}</small>
+                    </div>
+                    <span class="${out ? "critical-tag" : "warning-tag"}">
+                        ${out ? "Sem estoque" : "Baixo"}
+                    </span>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[character]);
+    }
+
+    async function updatePeriod() {
+        const period = document.getElementById("periodFilter").value;
+
+        document.getElementById("revenue").textContent = "Carregando...";
+        document.getElementById("sales").textContent = "Carregando...";
+        document.getElementById("purchases").textContent = "Carregando...";
+        document.getElementById("profit").textContent = "Carregando...";
+
+        try {
+            const response = await fetch(`${API_URL}?days=${period}`);
+
+            if (!response.ok) {
+                throw new Error("Falha ao consultar os relatórios.");
+            }
+
+            const data = await response.json();
+
+            if (!data.success) {
+                throw new Error(data.message || "Erro ao carregar relatório.");
+            }
+
+            currentReport = data;
+
+            renderMetrics(data);
+            renderSalesChart(data);
+            renderStock(data);
+            renderTopProducts(data.top_products);
+            renderAlerts(data.low_stock_products);
+
+        } catch (error) {
+            console.error("Erro nos relatórios:", error);
+            document.getElementById("topProductsBody").innerHTML =
+                '<tr><td colspan="3">Não foi possível carregar os produtos.</td></tr>';
+
+            document.getElementById("alertsList").textContent =
+                "Não foi possível carregar os alertas.";
+
+            alert("Não foi possível carregar os relatórios. Verifique se o servidor está ligado.");
+        }
+    }
+
+    function exportReport() {
+        if (!currentReport) {
+            alert("Aguarde o carregamento dos relatórios.");
+            return;
+        }
+
+        const data = currentReport;
+        const metrics = data.metrics;
+        const stock = data.stock;
+
+        const rows = [
+            ["Indicador", "Resultado"],
+            ["Período", "Últimos " + data.period_days + " dias"],
+            ["Faturamento", money(metrics.revenue)],
+            ["Vendas concluídas", metrics.sales],
+            ["Vendas pendentes", metrics.pending_sales],
+            ["Compras", money(metrics.purchases)],
+            ["Saldo após compras", money(metrics.estimated_profit)],
+            ["Total de produtos", stock.total],
+            ["Estoque disponível", stock.available],
+            ["Estoque baixo", stock.low_stock],
+            ["Sem estoque", stock.out_of_stock],
+            [],
+            ["Produtos mais vendidos", "Unidades", "Faturamento"]
+        ];
+
+        (data.top_products || []).forEach(product => {
+            rows.push([
+                product.name,
+                product.units_sold,
+                money(product.revenue)
+            ]);
+        });
+
+        const csv = "\uFEFF" + rows.map(row =>
+            row.map(value =>
+                '"' + String(value ?? "").replace(/"/g, '""') + '"'
+            ).join(";")
+        ).join("\n");
+
+        const blob = new Blob([csv], {
+            type: "text/csv;charset=utf-8;"
+        });
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "relatorio-stockmanager.csv";
+        link.click();
+
+        URL.revokeObjectURL(url);
+    }
+
+    updatePeriod();
+</script>
+
+</body>
+</html>
+
+

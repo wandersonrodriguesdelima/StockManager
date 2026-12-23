@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Controle de movimentações do StockManager">
+    <title>Movimentações | StockManager</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/movimentacoes.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-cubes"></i>
+            </div>
+            <div>
+                <h2>Stock<span>Manager</span></h2>
+                <small>INVENTORY SYSTEM</small>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MENU PRINCIPAL</div>
+
+        <nav class="menu">
+            <a href="index.html" class="menu-item">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="produtos.html" class="menu-item">
+                <i class="fa-solid fa-box"></i>
+                <span>Produtos</span>
+            </a>
+
+            <a href="movimentacoes.html" class="menu-item active">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                <span>Movimentações</span>
+            </a>
+
+            <a href="compras.html" class="menu-item">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Compras</span>
+            </a>
+
+            <a href="vendas.html" class="menu-item">
+                <i class="fa-solid fa-receipt"></i>
+                <span>Vendas</span>
+            </a>
+
+            <a href="fornecedores.html" class="menu-item">
+                <i class="fa-solid fa-truck-field"></i>
+                <span>Fornecedores</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-label">GESTÃƒO</div>
+
+        <nav class="menu">
+            <a href="relatorios.html" class="menu-item">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Relatórios</span>
+            </a>
+
+            <a href="configuracoes.html" class="menu-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>Configurações</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="support-card">
+                <div class="support-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <strong>Precisa de ajuda?</strong>
+                <p>Acesse o suporte do sistema.</p>
+                <a href="#">Central de suporte <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="user-profile">
+                <div class="avatar">AD</div>
+                <div class="user-info">
+                    <strong>Administrador</strong>
+                    <small>Administrador</small>
+                </div>
+                <button class="logout-btn" title="Sair">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="breadcrumb">
+                    <span>Gestão de estoque</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                    <strong>Movimentações</strong>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="icon-button" aria-label="Notificações">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="topbar-user">
+                    <div class="avatar">AD</div>
+                    <div>
+                        <strong>Administrador</strong>
+                        <small>Gerenciamento</small>
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- PAGE -->
+        <section class="page-content">
+
+            <div class="page-heading">
+
+                <div>
+                    <div class="eyebrow">CONTROLE OPERACIONAL</div>
+                    <h1>Movimentações</h1>
+                    <p>Acompanhe todas as entradas e saídas de produtos do estoque.</p>
+                </div>
+
+                <button class="primary-button" id="newMovementBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    Nova movimentação
+                </button>
+
+            </div>
+
+            <!-- SUMMARY CARDS -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon icon-blue">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                        </div>
+                        <span class="stat-tag">HISTÓRICO</span>
+                    </div>
+                    <h2 id="totalMovements">1.486</h2>
+                    <p>Total de movimentações registradas</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon icon-green">
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </div>
+                        <span class="stat-tag positive">ENTRADAS</span>
+                    </div>
+                    <h2 id="totalEntries">+ 864</h2>
+                    <p>Unidades recebidas no estoque</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon icon-orange">
+                            <i class="fa-solid fa-arrow-up"></i>
+                        </div>
+                        <span class="stat-tag warning">SAÍDAS</span>
+                    </div>
+                    <h2 id="totalExits">- 592</h2>
+                    <p>Unidades retiradas do estoque</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon icon-purple">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </div>
+                        <span class="stat-tag">SALDO</span>
+                    </div>
+                    <h2 id="netBalance">+ 272</h2>
+                    <p>Saldo líquido das movimenta��es</p>
+                </article>
+
+            </section>
+
+            <!-- MOVEMENT OVERVIEW -->
+            <section class="overview-grid">
+
+                <article class="overview-card">
+                    <div class="overview-heading">
+                        <div>
+                            <h2>Resumo de movimentações</h2>
+                            <p>Distribuição das operações registradas</p>
+                        </div>
+                        <span class="period-label">VISÃƒO GERAL</span>
+                    </div>
+
+                    <div class="movement-summary">
+
+                        <div class="summary-line">
+                            <div class="summary-description">
+                                <span class="legend-dot green-dot"></span>
+                                <strong>Entradas</strong>
+                                <span>864 unidades</span>
+                            </div>
+                            <strong class="summary-percent">59,3%</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill green-fill" style="width:59.3%"></div>
+                        </div>
+
+                        <div class="summary-line">
+                            <div class="summary-description">
+                                <span class="legend-dot orange-dot"></span>
+                                <strong>Saídas</strong>
+                                <span>592 unidades</span>
+                            </div>
+                            <strong class="summary-percent">40,7%</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill orange-fill" style="width:40.7%"></div>
+                        </div>
+
+                    </div>
+                </article>
+
+                <article class="overview-card balance-card">
+                    <div class="overview-heading">
+                        <div>
+                            <h2>Saldo operacional</h2>
+                            <p>Resultado entre entradas e saídas</p>
+                        </div>
+                        <div class="balance-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                    </div>
+
+                    <div class="balance-value">+272 <span>unidades</span></div>
+                    <div class="balance-description">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Mais produtos entraram do que saíram.
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- HISTORY -->
+            <section class="history-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Histórico de movimenta��es</h2>
+                        <p>Consulte todas as operações realizadas no estoque.</p>
+                    </div>
+
+                    <button class="secondary-button" id="exportBtn">
+                        <i class="fa-solid fa-download"></i>
+                        Exportar CSV
+                    </button>
+                </div>
+
+                <!-- FILTERS -->
+                <div class="filters">
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput"
+                            placeholder="Buscar produto, código ou responsável...">
+                    </div>
+
+                    <select id="typeFilter" aria-label="Filtrar por tipo">
+                        <option value="">Todos os tipos</option>
+                        <option value="Entrada">Entrada</option>
+                        <option value="Saída">Saída</option>
+                    </select>
+
+                    <select id="reasonFilter" aria-label="Filtrar por motivo">
+                        <option value="">Todos os motivos</option>
+                        <option value="Compra">Compra</option>
+                        <option value="Venda">Venda</option>
+                        <option value="Devolução">Devolução</option>
+                        <option value="Ajuste">Ajuste</option>
+                        <option value="Perda">Perda</option>
+                    </select>
+
+                </div>
+
+                <!-- TABLE -->
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>MOVIMENTA��O</th>
+                                <th>PRODUTO</th>
+                                <th>TIPO</th>
+                                <th>QUANTIDADE</th>
+                                <th>MOTIVO</th>
+                                <th>RESPONSÁVEL</th>
+                                <th>DATA</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="movementTable"></tbody>
+                    </table>
+
+                    <div class="empty-state" id="emptyState" hidden>
+                        <i class="fa-solid fa-box-open"></i>
+                        <strong>Nenhuma movimentação encontrada</strong>
+                        <p>Tente alterar os filtros ou a pesquisa.</p>
+                    </div>
+
+                </div>
+
+                <div class="pagination">
+                    <span id="paginationInfo">Mostrando 5 movimentações</span>
+
+                    <div class="pagination-buttons">
+                        <button disabled aria-label="Página anterior">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button class="page-number active">1</button>
+                        <button class="page-number">2</button>
+                        <button class="page-number">3</button>
+                        <span>...</span>
+                        <button aria-label="Próxima página">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                <span>© 2026 StockManager. Todos os direitos reservados.</span>
+                <span>Versão 1.0.0 <i class="fa-solid fa-circle-check"></i></span>
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<!-- MODAL DE NOVA MOVIMENTA��O -->
+<div class="modal-overlay" id="movementModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <h2>Nova movimentação
+                <p>Registre uma entrada ou saída de produtos.</p>
+            </div>
+
+            <button class="close-modal" id="closeModal" aria-label="Fechar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="movementForm">
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+                    <label for="movementProduct">Produto</label>
+                    <select id="movementProduct" required>
+                        <option value="">Selecione um produto</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="movementType">Tipo de movimentação</label>
+                    <select id="movementType" required>
+                        <option value="">Selecione</option>
+                        <option value="Entrada">Entrada</option>
+                        <option value="Saída">Saída</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="movementQuantity">Quantidade</label>
+                    <input type="number" id="movementQuantity"
+                        min="1" step="1" required placeholder="Ex: 10">
+                </div>
+
+                <div class="form-group">
+                    <label for="movementReason">Motivo</label>
+                    <select id="movementReason" required>
+                        <option value="">Selecione</option>
+                        <option value="Compra">Compra</option>
+                        <option value="Venda">Venda</option>
+                        <option value="Devolução">Devolução</option>
+                        <option value="Ajuste">Ajuste</option>
+                        <option value="Perda">Perda</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="movementResponsible">Responsável</label>
+                    <input type="text" id="movementResponsible"
+                        required placeholder="Nome do funcionário">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="movementNotes">Observações</label>
+                    <textarea id="movementNotes"
+                        placeholder="Informações adicionais sobre a movimentação..."></textarea>
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" id="cancelModal">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="primary-button">
+                    <i class="fa-solid fa-check"></i>
+                    Registrar movimentação
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script src="js/movimentacoes.js"></script>
+
+</body>
+</html>
+
+

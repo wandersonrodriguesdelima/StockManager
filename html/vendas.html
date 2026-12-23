@@ -1,0 +1,352 @@
+﻿
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendas | StockManager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/vendas.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i class="fa-solid fa-cubes-stacked"></i></div>
+            <div>
+                <h2>Stock<span>Manager</span></h2>
+                <small>GESTÃƒO INTELIGENTE</small>
+            </div>
+        </div>
+
+        <div class="menu-label">MENU PRINCIPAL</div>
+
+        <nav class="menu">
+            <a href="index.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+            <a href="produtos.html"><i class="fa-solid fa-box"></i> Produtos</a>
+            <a href="movimentacoes.html"><i class="fa-solid fa-arrow-right-arrow-left"></i> Movimentações</a>
+            <a href="compras.html"><i class="fa-solid fa-cart-shopping"></i> Compras</a>
+            <a href="vendas.html" class="active"><i class="fa-solid fa-cash-register"></i> Vendas</a>
+            <a href="fornecedores.html"><i class="fa-solid fa-truck-field"></i> Fornecedores</a>
+            <a href="relatorios.html"><i class="fa-solid fa-chart-column"></i> Relatórios</a>
+        </nav>
+
+        <div class="menu-label settings-label">SISTEMA</div>
+        <nav class="menu">
+            <a href="configuracoes.html"><i class="fa-solid fa-gear"></i> Configurações</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-avatar">AD</div>
+            <div class="user-info">
+                <strong>Administrador</strong>
+                <small>Gestor do sistema</small>
+            </div>
+            <i class="fa-solid fa-ellipsis"></i>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="mobile-menu" onclick="toggleSidebar()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <span class="breadcrumb">Gestão comercial /</span>
+                    <strong>Vendas</strong>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <button class="icon-button">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <div class="topbar-divider"></div>
+                <div class="profile">
+                    <div class="profile-avatar">AD</div>
+                    <div>
+                        <strong>Administrador</strong>
+                        <small>Administrador</small>
+                    </div>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">GESTÃƒO COMERCIAL</span>
+                    <h1>Controle de vendas</h1>
+                    <p>Gerencie suas vendas, clientes e resultados comerciais.</p>
+                </div>
+
+                <div class="heading-actions">
+                    <button class="btn-secondary" onclick="exportCSV()">
+                        <i class="fa-solid fa-download"></i> Exportar
+                    </button>
+                    <button class="btn-primary" onclick="openModal()">
+                        <i class="fa-solid fa-plus"></i> Nova venda
+                    </button>
+                </div>
+            </div>
+
+            <!-- INDICADORES -->
+
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Faturamento registrado</span>
+                        <div class="stat-icon blue"><i class="fa-solid fa-sack-dollar"></i></div>
+                    </div>
+                    <h2 id="totalRevenue">R$ 12.850,00</h2>
+                    <small class="stat-description">Vendas não canceladas</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Total de vendas</span>
+                        <div class="stat-icon purple"><i class="fa-solid fa-receipt"></i></div>
+                    </div>
+                    <h2 id="totalSales">38</h2>
+                    <small class="stat-description">Pedidos registrados</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Ticket médio</span>
+                        <div class="stat-icon orange"><i class="fa-solid fa-chart-line"></i></div>
+                    </div>
+                    <h2 id="averageTicket">R$ 338,15</h2>
+                    <small class="stat-description">Valor médio por venda válida</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Concluídas</span>
+                        <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+                    </div>
+                    <h2 id="completedSales">35</h2>
+                    <small class="stat-description">Vendas finalizadas</small>
+                </article>
+
+            </section>
+
+            <!-- RESUMO -->
+
+            <section class="sales-overview">
+                <div class="section-heading">
+                    <div>
+                        <h2>Resumo comercial</h2>
+                        <p>Indicadores do histórico cadastrado.</p>
+                    </div>
+                    <span class="period-tag">
+                        <i class="fa-regular fa-calendar"></i> Histórico completo
+                    </span>
+                </div>
+
+                <div class="overview-grid">
+
+                    <div class="overview-box featured">
+                        <span>Receita registrada</span>
+                        <strong id="overviewRevenue">R$ 12.850,00</strong>
+                        <div class="progress-track">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <small>Indicador visual ilustrativo</small>
+                    </div>
+
+                    <div class="overview-box">
+                        <span>Vendas pendentes</span>
+                        <strong id="pendingSales">03</strong>
+                        <small>Pedidos aguardando conclusão</small>
+                    </div>
+
+                    <div class="overview-box">
+                        <span>Formas de pagamento</span>
+                        <strong id="paymentMethods">04</strong>
+                        <small>PIX, dinheiro e cartões</small>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- HISTÓRICO -->
+
+            <section class="table-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Histórico de vendas</h2>
+                        <p>Acompanhe os pedidos realizados na loja.</p>
+                    </div>
+                </div>
+
+                <div class="filters">
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Buscar venda, cliente ou produto..."
+                            oninput="filterSales()"
+                        >
+                    </div>
+
+                    <select id="statusFilter" onchange="filterSales()">
+                        <option value="">Todos os status</option>
+                        <option value="Concluída">Concluída</option>
+                        <option value="Pendente">Pendente</option>
+                        <option value="Cancelada">Cancelada</option>
+                    </select>
+
+                    <button class="filter-button" onclick="clearFilters()">
+                        <i class="fa-solid fa-rotate-left"></i> Limpar
+                    </button>
+
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>VENDA</th>
+                                <th>CLIENTE</th>
+                                <th>PRODUTO</th>
+                                <th>PAGAMENTO</th>
+                                <th>DATA</th>
+                                <th>VALOR</th>
+                                <th>STATUS</th>
+                                <th>AÇÕES</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="salesTable">
+    <tr>
+        <td colspan="8" style="text-align:center;padding:30px;">
+            Carregando vendas...
+        </td>
+    </tr>
+                    </table>
+                </div>
+
+                <div class="table-footer">
+                    <span id="resultCount">Exibindo 5 vendas</span>
+                    <span>Dados atualizados do sistema</span>
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                <span>© 2026 StockManager. Todos os direitos reservados.</span>
+                <span>Controle inteligente de estoque.</span>
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<!-- MODAL NOVA VENDA -->
+
+<div class="modal-overlay" id="saleModal">
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <span class="eyebrow">GESTÃƒO COMERCIAL</span>
+                <h2>Registrar nova venda</h2>
+                <p>Preencha os dados da operação comercial.</p>
+            </div>
+
+            <button class="close-modal" onclick="closeModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="saleForm">
+
+            <div class="form-grid">
+
+                <div class="form-group full">
+                    <label>Nome do cliente *</label>
+                    <input type="text" id="customer" placeholder="Nome completo do cliente" required>
+                </div>
+
+                <div class="form-group full">
+                    <label>Produto vendido *</label>
+                    <input type="text" id="product" placeholder="Ex: SSD Kingston 480GB" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Quantidade *</label>
+                    <input type="number" id="quantity" min="1" step="1" value="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Preço unitário (R$) *</label>
+                    <input type="number" id="unitPrice" min="0.01" step="0.01" placeholder="0,00" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Pagamento *</label>
+                    <select id="payment" required>
+                        <option value="">Selecione</option>
+                        <option value="PIX">PIX</option>
+                        <option value="Dinheiro">Dinheiro</option>
+                        <option value="Crédito">Cartão de crédito</option>
+                        <option value="Débito">Cartão de débito</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Status *</label>
+                    <select id="saleStatus" required>
+                        <option value="Concluída">Concluída</option>
+                        <option value="Pendente">Pendente</option>
+                        <option value="Cancelada">Cancelada</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <div class="total-preview">
+                        <span>Valor total da venda</span>
+                        <strong id="calculatedTotal">R$ 0,00</strong>
+                    </div>
+                </div>
+
+                <div class="form-group full">
+                    <label>Observações</label>
+                    <textarea id="saleNotes" rows="3" placeholder="Informações adicionais..."></textarea>
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" onclick="closeModal()">Cancelar</button>
+                <button type="submit" class="btn-primary">
+                    <i class="fa-solid fa-check"></i> Registrar venda
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script src="js/vendas.js"></script>
+
+</body>
+</html>
+
+
+
+

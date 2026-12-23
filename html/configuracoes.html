@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações | StockManager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/configuracoes.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="logo">
+        <div class="logo-icon"><i class="fas fa-boxes-stacked"></i></div>
+        <h2>Stock<span>Manager</span></h2>
+    </div>
+
+    <div class="menu-label">MENU PRINCIPAL</div>
+
+    <nav>
+        <a href="index.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+        <a href="produtos.html"><i class="fas fa-box"></i> Produtos</a>
+        <a href="movimentacoes.html"><i class="fas fa-right-left"></i> Movimentações</a>
+        <a href="compras.html"><i class="fas fa-cart-shopping"></i> Compras</a>
+        <a href="vendas.html"><i class="fas fa-cash-register"></i> Vendas</a>
+        <a href="relatorios.html"><i class="fas fa-chart-column"></i> Relatórios</a>
+    </nav>
+
+    <div class="menu-label settings-label">SISTEMA</div>
+
+    <nav>
+        <a href="configuracoes.html" class="active">
+            <i class="fas fa-gear"></i> Configurações
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="user-avatar">WR</div>
+        <div class="user-info">
+            <strong>Wanderson Rodrigues</strong>
+            <span>Administrador</span>
+        </div>
+        <i class="fas fa-ellipsis-vertical"></i>
+    </div>
+</div>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h1>Configurações</h1>
+            <p>Personalize seu sistema e gerencie suas preferências.</p>
+        </div>
+
+        <div class="top-actions">
+            <button class="notification">
+                <i class="far fa-bell"></i>
+                <span></span>
+            </button>
+            <div class="top-avatar">WR</div>
+        </div>
+    </header>
+
+    <section class="settings-container">
+
+        <div class="settings-heading">
+            <div>
+                <h2>Central de configurações</h2>
+                <p>Gerencie sua conta, empresa e segurança.</p>
+            </div>
+            <span class="system-status">
+                <i class="fas fa-circle"></i> Sistema operacional
+            </span>
+        </div>
+
+        <div class="settings-grid">
+
+            <section class="settings-card profile-card">
+                <div class="card-title">
+                    <div class="title-icon blue">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div>
+                        <h3>Perfil do funcionário</h3>
+                        <p>Informações da sua conta.</p>
+                    </div>
+                </div>
+
+                <div class="profile-content">
+                    <div class="profile-avatar">WR</div>
+                    <div>
+                        <h3>Wanderson Rodrigues</h3>
+                        <p>Administrador do sistema</p>
+                        <span class="account-tag">Conta ativa</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Nome completo</label>
+                    <input type="text" value="Wanderson Rodrigues">
+                </div>
+
+                <div class="form-group">
+                    <label>E-mail</label>
+                    <input type="email" value="wanderson@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Cargo</label>
+                    <input type="text" value="Administrador">
+                </div>
+
+                <button class="primary-btn" onclick="alert('Perfil atualizado!')">
+                    Salvar alterações
+                </button>
+            </section>
+
+            <section class="settings-card">
+                <div class="card-title">
+                    <div class="title-icon purple">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div>
+                        <h3>Dados da empresa</h3>
+                        <p>Informações comerciais.</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Nome da empresa</label>
+                    <input type="text" value="Informática Tech">
+                </div>
+
+                <div class="form-group">
+                    <label>CNPJ</label>
+                    <input type="text" placeholder="00.000.000/0000-00">
+                </div>
+
+                <div class="form-group">
+                    <label>Telefone comercial</label>
+                    <input type="tel" placeholder="(11) 00000-0000">
+                </div>
+
+                <div class="form-group">
+                    <label>Endereço</label>
+                    <input type="text" placeholder="Endereço da empresa">
+                </div>
+
+                <button class="primary-btn" onclick="alert('Dados da empresa atualizados!')">
+                    Salvar informações
+                </button>
+            </section>
+
+            <section class="settings-card">
+                <div class="card-title">
+                    <div class="title-icon green">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h3>Segurança</h3>
+                        <p>Proteja sua conta.</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Senha atual</label>
+                    <input type="password" placeholder="Digite sua senha atual">
+                </div>
+
+                <div class="form-group">
+                    <label>Nova senha</label>
+                    <input type="password" placeholder="Digite a nova senha">
+                </div>
+
+                <div class="form-group">
+                    <label>Confirmar nova senha</label>
+                    <input type="password" placeholder="Confirme sua senha">
+                </div>
+
+                <button class="primary-btn" onclick="alert('Demonstração: conecte a autenticação para alterar a senha.')">
+                    Atualizar senha
+                </button>
+
+                <div class="security-info">
+                    <i class="fas fa-lock"></i>
+                    Mantenha sua senha protegida.
+                </div>
+            </section>
+
+            <section class="settings-card preferences-card">
+                <div class="card-title">
+                    <div class="title-icon orange">
+                        <i class="fas fa-sliders"></i>
+                    </div>
+                    <div>
+                        <h3>Preferências do sistema</h3>
+                        <p>Configure sua experiência.</p>
+                    </div>
+                </div>
+
+                <div class="preference-item">
+                    <div>
+                        <strong>Notificações</strong>
+                        <p>Receber alertas do sistema.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="preference-item">
+                    <div>
+                        <strong>Alertas de estoque baixo</strong>
+                        <p>Ser avisado quando produtos estiverem acabando.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="preference-item">
+                    <div>
+                        <strong>Relatórios automáticos</strong>
+                        <p>Ativar notificações de relatórios.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="form-group currency-group">
+                    <label>Moeda padrão</label>
+                    <select>
+                        <option>Real brasileiro (R$)</option>
+                        <option>Dólar americano ($)</option>
+                        <option>Euro (€)</option>
+                    </select>
+                </div>
+
+                <button class="primary-btn" onclick="alert('Preferências salvas!')">
+                    Salvar preferências
+                </button>
+            </section>
+
+        </div>
+
+        <section class="system-info">
+            <div>
+                <i class="fas fa-circle-check"></i>
+                <div>
+                    <strong>StockManager</strong>
+                    <p>Sistema de gestão de estoque</p>
+                </div>
+            </div>
+            <span>Versão 1.0.0</span>
+        </section>
+
+    </section>
+</main>
+
+</body>
+</html>
+

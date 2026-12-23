@@ -1,0 +1,677 @@
+﻿
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fornecedores | StockManager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/fornecedores.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i class="fa-solid fa-cubes-stacked"></i></div>
+            <div>
+                <h2>Stock<span>Manager</span></h2>
+                <small>GESTÃƒO INTELIGENTE</small>
+            </div>
+        </div>
+
+        <div class="menu-label">MENU PRINCIPAL</div>
+
+        <nav class="menu">
+            <a href="index.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+            <a href="produtos.html"><i class="fa-solid fa-box"></i> Produtos</a>
+            <a href="movimentacoes.html"><i class="fa-solid fa-arrow-right-arrow-left"></i> Movimentações</a>
+            <a href="compras.html"><i class="fa-solid fa-cart-shopping"></i> Compras</a>
+            <a href="vendas.html"><i class="fa-solid fa-cash-register"></i> Vendas</a>
+            <a href="fornecedores.html" class="active"><i class="fa-solid fa-truck-field"></i> Fornecedores</a>
+            <a href="relatorios.html"><i class="fa-solid fa-chart-column"></i> Relatórios</a>
+        </nav>
+
+        <div class="menu-label settings-label">SISTEMA</div>
+        <nav class="menu">
+            <a href="configuracoes.html"><i class="fa-solid fa-gear"></i> Configurações</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-avatar">AD</div>
+            <div class="user-info">
+                <strong>Administrador</strong>
+                <small>Gestor do sistema</small>
+            </div>
+            <i class="fa-solid fa-ellipsis"></i>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="mobile-menu" onclick="toggleSidebar()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <span class="breadcrumb">Gestão de parceiros /</span>
+                    <strong>Fornecedores</strong>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <button class="icon-button">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <div class="topbar-divider"></div>
+                <div class="profile">
+                    <div class="profile-avatar">AD</div>
+                    <div>
+                        <strong>Administrador</strong>
+                        <small>Administrador</small>
+                    </div>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">REDE DE PARCEIROS</span>
+                    <h1>Gestão de fornecedores</h1>
+                    <p>Organize seus parceiros comerciais e contatos de distribuição.</p>
+                </div>
+
+                <div class="heading-actions">
+                    <button class="btn-secondary" onclick="exportCSV()">
+                        <i class="fa-solid fa-download"></i> Exportar
+                    </button>
+                    <button class="btn-primary" onclick="openModal()">
+                        <i class="fa-solid fa-plus"></i> Novo fornecedor
+                    </button>
+                </div>
+            </div>
+
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Total de fornecedores</span>
+                        <div class="stat-icon blue"><i class="fa-solid fa-truck-field"></i></div>
+                    </div>
+                    <h2 id="totalSuppliers">04</h2>
+                    <small class="stat-description">Parceiros cadastrados</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Fornecedores ativos</span>
+                        <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+                    </div>
+                    <h2 id="activeSuppliers">03</h2>
+                    <small class="stat-description">Disponíveis para compras</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Inativos</span>
+                        <div class="stat-icon orange"><i class="fa-solid fa-circle-pause"></i></div>
+                    </div>
+                    <h2 id="inactiveSuppliers">01</h2>
+                    <small class="stat-description">Parceiros desativados</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Categorias atendidas</span>
+                        <div class="stat-icon purple"><i class="fa-solid fa-layer-group"></i></div>
+                    </div>
+                    <h2 id="categoryCount">04</h2>
+                    <small class="stat-description">Tipos de fornecimento cadastrados</small>
+                </article>
+
+            </section>
+
+            <section class="supplier-overview">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Visão geral da rede</h2>
+                        <p>Resumo dos parceiros comerciais cadastrados.</p>
+                    </div>
+                    <span class="period-tag">
+                        <i class="fa-solid fa-building"></i> Cadastro de parceiros
+                    </span>
+                </div>
+
+                <div class="overview-grid">
+
+                    <div class="overview-box">
+                        <div class="overview-icon blue">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <div>
+                            <strong>Hardware</strong>
+                            <span>Peças e componentes</span>
+                        </div>
+                    </div>
+
+                    <div class="overview-box">
+                        <div class="overview-icon purple">
+                            <i class="fa-solid fa-keyboard"></i>
+                        </div>
+                        <div>
+                            <strong>Periféricos</strong>
+                            <span>Teclados e acessórios</span>
+                        </div>
+                    </div>
+
+                    <div class="overview-box">
+                        <div class="overview-icon orange">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+                        <div>
+                            <strong>Redes</strong>
+                            <span>Equipamentos de rede</span>
+                        </div>
+                    </div>
+
+                    <div class="overview-box">
+                        <div class="overview-icon green">
+                            <i class="fa-solid fa-laptop"></i>
+                        </div>
+                        <div>
+                            <strong>Informática</strong>
+                            <span>Equipamentos completos</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="table-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Base de fornecedores</h2>
+                        <p>Consulte e gerencie os parceiros cadastrados.</p>
+                    </div>
+                </div>
+
+                <div class="filters">
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput"
+                            placeholder="Buscar fornecedor, CNPJ ou contato..."
+                            oninput="filterSuppliers()">
+                    </div>
+
+                    <select id="statusFilter" onchange="filterSuppliers()">
+                        <option value="">Todos os status</option>
+                        <option value="Ativo">Ativo</option>
+                        <option value="Inativo">Inativo</option>
+                    </select>
+
+                    <button class="filter-button" onclick="clearFilters()">
+                        <i class="fa-solid fa-rotate-left"></i> Limpar
+                    </button>
+
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>FORNECEDOR</th>
+                                <th>CNPJ</th>
+                                <th>CONTATO</th>
+                                <th>CATEGORIA</th>
+                                <th>STATUS</th>
+                                <th>AÇÕES</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="supplierTable"></tbody>
+                    </table>
+                </div>
+
+                <div class="table-footer">
+                    <span id="resultCount">Exibindo 4 fornecedores</span>
+                    <span>Dados cadastrados no sistema</span>
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                <span>© 2026 StockManager. Todos os direitos reservados.</span>
+                <span>Controle inteligente de estoque.</span>
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<!-- MODAL -->
+
+<div class="modal-overlay" id="supplierModal">
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <span class="eyebrow">REDE DE PARCEIROS</span>
+                <h2 id="modalTitle">Cadastrar fornecedor</h2>
+                <p>Informe os dados da empresa fornecedora.</p>
+            </div>
+
+            <button class="close-modal" onclick="closeModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="supplierForm">
+
+            <div class="form-grid">
+
+                <div class="form-group full">
+                    <label>Nome da empresa *</label>
+                    <input type="text" id="supplierName" placeholder="Razão social ou nome comercial" required>
+                </div>
+
+                <div class="form-group">
+                    <label>CNPJ *</label>
+                    <input type="text" id="cnpj" placeholder="00.000.000/0000-00" maxlength="18" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Telefone *</label>
+                    <input type="tel" id="phone" placeholder="(11) 99999-9999" required>
+                </div>
+
+                <div class="form-group full">
+                    <label>E-mail comercial *</label>
+                    <input type="email" id="email" placeholder="contato@empresa.com.br" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Categoria *</label>
+                    <select id="category" required>
+                        <option value="">Selecione</option>
+                        <option value="Hardware">Hardware</option>
+                        <option value="Periféricos">Periféricos</option>
+                        <option value="Redes">Redes</option>
+                        <option value="Informática">Informática</option>
+                        <option value="Armazenamento">Armazenamento</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="supplierStatus">
+                        <option value="Ativo">Ativo</option>
+                        <option value="Inativo">Inativo</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label>Endereço</label>
+                    <input type="text" id="address" placeholder="Rua, número, cidade e estado">
+                </div>
+
+                <div class="form-group full">
+                    <label>Observações</label>
+                    <textarea id="notes" rows="3" placeholder="Informações adicionais sobre o fornecedor..."></textarea>
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" onclick="closeModal()">Cancelar</button>
+                <button type="submit" class="btn-primary">
+                    <i class="fa-solid fa-check"></i> Salvar fornecedor
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script>
+    const table = document.getElementById("supplierTable");
+    const API_URL = "/api/suppliers";
+
+    let suppliers = [];
+    let editingSupplierId = null;
+
+    function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("sidebar-open");
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
+
+    function normalizeText(value) {
+        return String(value || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase();
+    }
+
+    function categoryClass(category) {
+        const key = normalizeText(category);
+
+        const classes = {
+            hardware: "hardware",
+            perifericos: "peripherals",
+            redes: "networks",
+            informatica: "computers",
+            armazenamento: "storage",
+            outros: "other"
+        };
+
+        return classes[key] || "other";
+    }
+
+    function statusClass(status) {
+        return status === "Ativo" ? "active" : "inactive";
+    }
+
+    async function apiRequest(url, options = {}) {
+        const response = await fetch(url, {
+            ...options,
+            headers: {
+                "Content-Type": "application/json",
+                ...(options.headers || {})
+            }
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            throw new Error(data.message || `Erro HTTP ${response.status}`);
+        }
+
+        return data;
+    }
+
+    async function loadSuppliers() {
+        try {
+            const result = await apiRequest(API_URL);
+            suppliers = result.suppliers || [];
+            renderSuppliers();
+        } catch (error) {
+            console.error("Erro ao carregar fornecedores:", error);
+            table.innerHTML = `
+                <tr>
+                    <td colspan="6">Não foi possível carregar os fornecedores. Verifique se o servidor está ativo.</td>
+                </tr>
+            `;
+            updateStats();
+            document.getElementById("resultCount").textContent =
+                "Erro ao carregar fornecedores";
+        }
+    }
+
+    function renderSuppliers() {
+        if (!suppliers.length) {
+            table.innerHTML = `
+                <tr data-empty="true">
+                    <td colspan="6" style="text-align:center;padding:24px;">
+                        Nenhum fornecedor cadastrado.
+                    </td>
+                </tr>
+            `;
+            updateStats();
+            filterSuppliers();
+            return;
+        }
+
+        table.innerHTML = suppliers.map(supplier => {
+            const name = escapeHTML(supplier.name);
+            const cnpj = escapeHTML(supplier.cnpj || "Não informado");
+            const email = escapeHTML(supplier.email || "Não informado");
+            const phone = escapeHTML(supplier.phone || "Não informado");
+            const address = escapeHTML(supplier.address || "Endereço não informado");
+            const category = escapeHTML(supplier.category || "Outros");
+            const status = supplier.status || "Ativo";
+            const initials = escapeHTML((supplier.name || "?").substring(0, 1).toUpperCase());
+
+            return `
+                <tr
+                    data-id="${Number(supplier.id)}"
+                    data-status="${escapeHTML(status)}"
+                    data-category="${category}"
+                >
+                    <td>
+                        <div class="supplier-cell">
+                            <span class="supplier-avatar">${initials}</span>
+                            <div>
+                                <strong>${name}</strong>
+                                <small>${address}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${cnpj}</td>
+                    <td>${email}<br><small>${phone}</small></td>
+                    <td><span class="category ${categoryClass(category)}">${category}</span></td>
+                    <td><span class="status ${statusClass(status)}">${escapeHTML(status)}</span></td>
+                    <td>
+                        <button type="button" class="action-btn" title="Detalhes"
+                            onclick="showDetails(${Number(supplier.id)})">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                        <button type="button" class="action-btn" title="Editar"
+                            onclick="editSupplier(${Number(supplier.id)})">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                        <button type="button" class="action-btn" title="Excluir"
+                            onclick="deleteSupplier(${Number(supplier.id)})">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+        }).join("");
+
+        updateStats();
+        filterSuppliers();
+    }
+
+    function updateStats() {
+        const active = suppliers.filter(item => item.status === "Ativo" || !item.status).length;
+        const inactive = suppliers.filter(item => item.status === "Inativo").length;
+        const categories = new Set(
+            suppliers.map(item => item.category).filter(Boolean)
+        );
+
+        document.getElementById("totalSuppliers").textContent = suppliers.length;
+        document.getElementById("activeSuppliers").textContent = active;
+        document.getElementById("inactiveSuppliers").textContent = inactive;
+        document.getElementById("categoryCount").textContent = categories.size;
+    }
+
+    function filterSuppliers() {
+        const search = normalizeText(document.getElementById("searchInput").value);
+        const status = document.getElementById("statusFilter").value;
+        let visible = 0;
+
+        [...table.rows].forEach(row => {
+            if (row.dataset.empty === "true") return;
+
+            const matchesSearch = normalizeText(row.innerText).includes(search);
+            const matchesStatus = !status || row.dataset.status === status;
+            const show = matchesSearch && matchesStatus;
+
+            row.style.display = show ? "" : "none";
+            if (show) visible++;
+        });
+
+        document.getElementById("resultCount").textContent =
+            `Exibindo ${visible} ${visible === 1 ? "fornecedor" : "fornecedores"}`;
+    }
+
+    function clearFilters() {
+        document.getElementById("searchInput").value = "";
+        document.getElementById("statusFilter").value = "";
+        filterSuppliers();
+    }
+
+    function openModal() {
+        editingSupplierId = null;
+        document.getElementById("supplierForm").reset();
+        document.getElementById("modalTitle").textContent = "Cadastrar fornecedor";
+        document.getElementById("supplierModal").classList.add("show");
+    }
+
+    function closeModal() {
+        document.getElementById("supplierModal").classList.remove("show");
+        editingSupplierId = null;
+    }
+
+    function editSupplier(id) {
+        const supplier = suppliers.find(item => Number(item.id) === Number(id));
+
+        if (!supplier) {
+            alert("Fornecedor não encontrado.");
+            return;
+        }
+
+        editingSupplierId = supplier.id;
+
+        document.getElementById("supplierName").value = supplier.name || "";
+        document.getElementById("cnpj").value = supplier.cnpj || "";
+        document.getElementById("phone").value = supplier.phone || "";
+        document.getElementById("email").value = supplier.email || "";
+        document.getElementById("category").value = supplier.category || "";
+        document.getElementById("supplierStatus").value = supplier.status || "Ativo";
+        document.getElementById("address").value = supplier.address || "";
+        document.getElementById("notes").value = supplier.notes || "";
+
+        document.getElementById("modalTitle").textContent = "Editar fornecedor";
+        document.getElementById("supplierModal").classList.add("show");
+    }
+
+    function showDetails(id) {
+        const supplier = suppliers.find(item => Number(item.id) === Number(id));
+
+        if (!supplier) return;
+
+        alert(
+            "DETALHES DO FORNECEDOR\n\n" +
+            "Empresa: " + (supplier.name || "") + "\n" +
+            "CNPJ: " + (supplier.cnpj || "Não informado") + "\n" +
+            "Telefone: " + (supplier.phone || "Não informado") + "\n" +
+            "E-mail: " + (supplier.email || "Não informado") + "\n" +
+            "Categoria: " + (supplier.category || "Não informada") + "\n" +
+            "Status: " + (supplier.status || "Ativo") + "\n" +
+            "Endereço: " + (supplier.address || "Não informado") + "\n" +
+            "Observações: " + (supplier.notes || "Nenhuma")
+        );
+    }
+
+    async function deleteSupplier(id) {
+        const supplier = suppliers.find(item => Number(item.id) === Number(id));
+        if (!supplier) return;
+
+        if (!confirm(`Deseja realmente excluir o fornecedor "${supplier.name}"?`)) {
+            return;
+        }
+
+        try {
+            await apiRequest(`${API_URL}/${id}`, { method: "DELETE" });
+            alert("Fornecedor excluído com sucesso!");
+            await loadSuppliers();
+        } catch (error) {
+            alert(error.message);
+        }
+    }
+
+    document.getElementById("supplierForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const supplierId = editingSupplierId;
+
+        const data = {
+            name: document.getElementById("supplierName").value.trim(),
+            cnpj: document.getElementById("cnpj").value.trim(),
+            phone: document.getElementById("phone").value.trim(),
+            email: document.getElementById("email").value.trim(),
+            category: document.getElementById("category").value,
+            status: document.getElementById("supplierStatus").value,
+            address: document.getElementById("address").value.trim(),
+            notes: document.getElementById("notes").value.trim()
+        };
+
+        try {
+            const url = supplierId
+                ? `${API_URL}/${supplierId}`
+                : API_URL;
+
+            const result = await apiRequest(url, {
+                method: supplierId ? "PUT" : "POST",
+                body: JSON.stringify(data)
+            });
+
+            alert(result.message || "Fornecedor salvo com sucesso!");
+            this.reset();
+            closeModal();
+            await loadSuppliers();
+        } catch (error) {
+            alert(error.message);
+        }
+    });
+
+    function exportCSV() {
+        const rows = [...table.rows].filter(row =>
+            row.style.display !== "none" && row.dataset.empty !== "true"
+        );
+
+        const csv = [
+            ["Fornecedor", "CNPJ", "E-mail", "Telefone", "Categoria", "Status", "Endereço"],
+            ...rows.map(row => [
+                row.cells[0].querySelector("strong").innerText,
+                row.cells[1].innerText,
+                row.cells[2].innerText.split("\n")[0],
+                row.cells[2].innerText.split("\n")[1] || "",
+                row.cells[3].innerText,
+                row.cells[4].innerText,
+                row.cells[0].querySelector("small").innerText
+            ])
+        ].map(row =>
+            row.map(value => `"${String(value).replace(/"/g, '""')}"`).join(";")
+        ).join("\n");
+
+        const blob = new Blob(["\uFEFF" + csv], {
+            type: "text/csv;charset=utf-8;"
+        });
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "fornecedores-stockmanager.csv";
+        link.click();
+        URL.revokeObjectURL(url);
+    }
+
+    loadSuppliers();
+</script>
+
+</body>
+</html>
+

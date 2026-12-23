@@ -1,0 +1,48 @@
+﻿# Dependências
+node_modules/
+**/node_modules/
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Banco de dados local
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+npm-debug.log*
+
+# Backups e auditorias locais
+backups/
+backup-*/
+AUDITORIA_PARTES/
+partes_auditoria/
+AUDITORIA_STOCKMANAGER.txt
+
+# Sistema operacional e editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Arquivos temporários e versões antigas
+*.bak
+*.backup
+*.backup-*
+*.pre-test-backup
+*.pre-correcao.backup
+*backup*.html
+*backup*.js
+
+# Logs
+*.log
+
+# Auditorias locais
+AUDITORIA_PARTES/
+partes_auditoria/
+AUDITORIA_STOCKMANAGER.txt
+backup-*/
+*.bak-*

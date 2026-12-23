@@ -1,0 +1,395 @@
+﻿
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compras | StockManager</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/compras.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">
+            <i class="fas fa-boxes-stacked"></i>
+        </div>
+        <h2>Stock<span>Manager</span></h2>
+    </div>
+
+    <div class="menu-label">MENU PRINCIPAL</div>
+
+    <nav>
+        <a href="index.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+        <a href="produtos.html"><i class="fas fa-box"></i> Produtos</a>
+        <a href="movimentacoes.html"><i class="fas fa-right-left"></i> Movimentações</a>
+        <a href="compras.html" class="active"><i class="fas fa-cart-shopping"></i> Compras</a>
+        <a href="vendas.html"><i class="fas fa-cash-register"></i> Vendas</a>
+        <a href="relatorios.html"><i class="fas fa-chart-column"></i> Relatórios</a>
+    </nav>
+
+    <div class="menu-label settings-label">SISTEMA</div>
+
+    <nav>
+        <a href="configuracoes.html"><i class="fas fa-gear"></i> Configurações</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="user-avatar">WR</div>
+        <div class="user-info">
+            <strong>Wanderson Rodrigues</strong>
+            <span>Administrador</span>
+        </div>
+        <i class="fas fa-ellipsis-vertical"></i>
+    </div>
+
+</aside>
+
+<main class="main-content">
+
+    <header class="topbar">
+
+        <div>
+            <h1>Compras</h1>
+            <p>Gerencie pedidos e recebimento de mercadorias.</p>
+        </div>
+
+        <div class="top-actions">
+            <button class="notification">
+                <i class="far fa-bell"></i>
+                <span></span>
+            </button>
+
+            <div class="top-avatar">WR</div>
+        </div>
+
+    </header>
+
+    <section class="content">
+
+        <div class="page-heading">
+
+            <div>
+                <h2>Gestão de compras</h2>
+                <p>Acompanhe os pedidos realizados com seus fornecedores.</p>
+            </div>
+
+            <button class="new-purchase-btn" onclick="openPurchaseModal()">
+                <i class="fas fa-plus"></i>
+                Nova compra
+            </button>
+
+        </div>
+
+        <!-- INDICADORES -->
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fas fa-file-invoice"></i>
+                </div>
+                <div>
+                    <span>Total de pedidos</span>
+                    <h2 id="totalOrders">3</h2>
+                    <small>Pedidos cadastrados</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div>
+                    <span>Pendentes</span>
+                    <h2 id="pendingOrders">1</h2>
+                    <small>Aguardando recebimento</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="fas fa-box-open"></i>
+                </div>
+                <div>
+                    <span>Parcialmente recebidos</span>
+                    <h2 id="partialOrders">1</h2>
+                    <small>Recebimento em andamento</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fas fa-circle-check"></i>
+                </div>
+                <div>
+                    <span>Recebidos</span>
+                    <h2 id="receivedOrders">1</h2>
+                    <small>Pedidos finalizados</small>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- PEDIDOS -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h3>Pedidos de compra</h3>
+                    <p>Controle todas as compras da empresa.</p>
+                </div>
+
+                <div class="filters">
+
+                    <input
+                        type="text"
+                        id="searchPurchase"
+                        placeholder="Pesquisar fornecedor ou pedido..."
+                    >
+
+                    <select id="statusFilter">
+                        <option value="todos">Todos os status</option>
+                        <option value="Pendente">Pendente</option>
+                        <option value="Parcial">Parcialmente recebido</option>
+                        <option value="Recebido">Recebido</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Pedido</th>
+                            <th>Fornecedor</th>
+                            <th>Data</th>
+                            <th>Valor total</th>
+                            <th>Recebimento</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="purchaseTable">
+
+                        <tr>
+                            <td>#COMP-001</td>
+                            <td>
+                                <strong>Tech Distribuidora</strong>
+                            </td>
+                            <td>14/12/2026</td>
+                            <td>R$ 900,00</td>
+                            <td>0/20 unidades</td>
+                            <td><span class="status pending">Pendente</span></td>
+                            <td>
+                                <button class="action-btn" onclick="openReceiveModal(1)">
+                                    Receber
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>#COMP-002</td>
+                            <td>
+                                <strong>InfoTech Atacado</strong>
+                            </td>
+                            <td>13/12/2026</td>
+                            <td>R$ 1.200,00</td>
+                            <td>10/20 unidades</td>
+                            <td><span class="status partial">Parcial</span></td>
+                            <td>
+                                <button class="action-btn" onclick="openReceiveModal(2)">
+                                    Receber
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>#COMP-003</td>
+                            <td>
+                                <strong>Digital Center</strong>
+                            </td>
+                            <td>12/12/2026</td>
+                            <td>R$ 500,00</td>
+                            <td>10/10 unidades</td>
+                            <td><span class="status received">Recebido</span></td>
+                            <td>
+                                <span class="completed">Concluído</span>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- INFORMAÇÕES -->
+
+        <div class="bottom-grid">
+
+            <section class="info-card">
+                <div class="info-icon">
+                    <i class="fas fa-truck-fast"></i>
+                </div>
+                <div>
+                    <h3>Controle de fornecedores</h3>
+                    <p>Organize suas compras e acompanhe os pedidos realizados com cada fornecedor.</p>
+                </div>
+            </section>
+
+            <section class="info-card">
+                <div class="info-icon green-info">
+                    <i class="fas fa-boxes-stacked"></i>
+                </div>
+                <div>
+                    <h3>Entrada de mercadorias</h3>
+                    <p>O estoque deve ser atualizado somente quando os produtos forem efetivamente recebidos.</p>
+                </div>
+            </section>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- MODAL NOVA COMPRA -->
+
+<div class="modal-overlay" id="purchaseModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <h2>Nova compra</h2>
+                <p>Registre um novo pedido ao fornecedor.</p>
+            </div>
+
+            <button class="close-btn" onclick="closeModal('purchaseModal')">
+                &times;
+            </button>
+        </div>
+
+        <form id="purchaseForm">
+
+            <div class="form-group">
+                <label>Fornecedor</label>
+                <input type="text" id="supplier" placeholder="Nome do fornecedor" required>
+            </div>
+
+            <div class="form-group">
+                <label>Produto</label>
+                <select id="product" required><option value="">Carregando produtos...</option></select>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label>Quantidade comprada</label>
+                    <input type="number" id="quantity" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Custo unitário (R$)</label>
+                    <input type="number" id="unitPrice" min="0.01" step="0.01" required>
+                </div>
+
+            </div>
+
+            <div class="total-preview">
+                <span>Valor total do pedido</span>
+                <strong id="purchaseTotal">R$ 0,00</strong>
+            </div>
+
+            <div class="form-group">
+                <label>Previsão de entrega</label>
+                <input type="date" id="deliveryDate">
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn" onclick="closeModal('purchaseModal')">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="save-btn">
+                    Registrar compra
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL RECEBIMENTO -->
+
+<div class="modal-overlay" id="receiveModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <h2>Receber mercadorias</h2>
+                <p>Informe a quantidade que chegou à loja.</p>
+            </div>
+
+            <button class="close-btn" onclick="closeModal('receiveModal')">
+                &times;
+            </button>
+        </div>
+
+        <div class="receive-details" id="receiveDetails"></div>
+
+        <form id="receiveForm">
+
+            <input type="hidden" id="receivePurchaseId">
+
+            <div class="form-group">
+                <label>Quantidade recebida nesta entrega</label>
+                <input type="number" id="receivedQuantity" min="1" required>
+            </div>
+
+            <div class="receive-summary" id="receiveSummary"></div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn" onclick="closeModal('receiveModal')">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="save-btn">
+                    Confirmar recebimento
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="js/compras.js"></script>
+
+</body>
+</html>
+
